@@ -86,8 +86,8 @@ export function KnowledgeHub() {
             </h1>
 
             <p className="text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed mb-8">
-              A clean, focused hub for artists, producers, and songwriters to understand royalties,
-              publishing, registrations, and the paperwork that keeps your music income moving.
+              A clean, focused hub for artists, producers, and songwriters to understand royalties, publishing,
+              registrations, and the paperwork that keeps your music income moving.
             </p>
 
             <div className="max-w-2xl relative mb-8">
@@ -101,10 +101,7 @@ export function KnowledgeHub() {
 
             <div className="flex flex-wrap gap-3">
               {topics.map((topic) => (
-                <span
-                  key={topic}
-                  className="px-4 py-2 rounded-full bg-navy-light border border-navy-lighter text-sm text-gray-300"
-                >
+                <span key={topic} className="px-4 py-2 rounded-full bg-navy-light border border-navy-lighter text-sm text-gray-300">
                   {topic}
                 </span>
               ))}
@@ -139,9 +136,7 @@ export function KnowledgeHub() {
                       <Icon className="w-5 h-5 text-gold" />
                     </div>
 
-                    <h2 className="text-xl font-bold mb-3 group-hover:text-gold transition-colors">
-                      {guide.title}
-                    </h2>
+                    <h2 className="text-xl font-bold mb-3 group-hover:text-gold transition-colors">{guide.title}</h2>
                     <p className="text-gray-400 leading-relaxed text-sm md:text-base">{guide.excerpt}</p>
                   </motion.article>
                 );
@@ -154,18 +149,10 @@ export function KnowledgeHub() {
               <h2 className="text-lg font-bold mb-4">Official resources</h2>
               <div className="space-y-3">
                 {resources.map((resource) => (
-                  <a
-                    key={resource.name}
-                    href={resource.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block rounded-xl border border-navy-lighter bg-navy p-4 hover:border-gold/40 transition-colors group"
-                  >
+                  <a key={resource.name} href={resource.url} target="_blank" rel="noreferrer" className="block rounded-xl border border-navy-lighter bg-navy p-4 hover:border-gold/40 transition-colors group">
                     <div className="flex items-center justify-between gap-4">
                       <div>
-                        <div className="font-semibold group-hover:text-gold transition-colors">
-                          {resource.name}
-                        </div>
+                        <div className="font-semibold group-hover:text-gold transition-colors">{resource.name}</div>
                         <div className="text-sm text-gray-500">{resource.desc}</div>
                       </div>
                       <ExternalLinkIcon className="w-4 h-4 text-gray-500 group-hover:text-gold transition-colors shrink-0" />
