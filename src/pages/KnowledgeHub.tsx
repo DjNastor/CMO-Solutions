@@ -1,240 +1,189 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React from "react";
+import { motion } from "framer-motion";
 import {
-  SearchIcon,
-  ExternalLinkIcon,
   BookOpenIcon,
-  ClockIcon } from
-'lucide-react';
-import { Page } from '../components/Navbar';
-interface KnowledgeHubProps {
-  setPage: (page: Page) => void;
-}
-export function KnowledgeHub({ setPage }: KnowledgeHubProps) {
-  const [activeCategory, setActiveCategory] = useState('All');
-  const categories = [
-  'All',
-  'Basics',
-  'CMOs',
-  'Royalties',
-  'Contracts',
-  'ISRC & Codes'];
+  ExternalLinkIcon,
+  FileTextIcon,
+  GlobeIcon,
+  MicIcon,
+  SearchIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+} from "lucide-react";
 
-  const articles = [
-  {
-    title: 'What is SAMRO and how do I register?',
-    category: 'CMOs',
-    readTime: '5 min',
-    excerpt:
-    'Everything you need to know about the Southern African Music Rights Organisation and performance royalties.'
-  },
-  {
-    title: 'Understanding ISRC Codes',
-    category: 'ISRC & Codes',
-    readTime: '3 min',
-    excerpt:
-    'Why every song needs a unique digital fingerprint before distribution.'
-  },
-  {
-    title: 'How Split Sheets Work',
-    category: 'Contracts',
-    readTime: '4 min',
-    excerpt:
-    'Stop fighting over percentages. Learn how to legally document who wrote what.'
-  },
-  {
-    title: 'Mechanical vs Performance Royalties',
-    category: 'Royalties',
-    readTime: '6 min',
-    excerpt:
-    'Breaking down the difference between the money you get from radio play vs streams.'
-  },
-  {
-    title: 'What is a 360 Deal?',
-    category: 'Contracts',
-    readTime: '7 min',
-    excerpt:
-    'The pros and cons of signing a contract where the label takes a cut of everything.'
-  },
-  {
-    title: "CAPASSO vs SAMRO: What's the Difference?",
-    category: 'CMOs',
-    readTime: '4 min',
-    excerpt:
-    'Why you need to be registered with both organizations to get all your money.'
-  },
-  {
-    title: 'Neighbouring Rights Explained',
-    category: 'Royalties',
-    readTime: '5 min',
-    excerpt:
-    'How SAMPRA collects money for the performers and master owners.'
-  },
-  {
-    title: 'Music Publishing 101',
-    category: 'Basics',
-    readTime: '8 min',
-    excerpt:
-    'The ultimate beginner guide to owning and exploiting your musical compositions.'
-  }];
+const topics = ["Royalties", "Publishing", "Split sheets", "SAMRO", "CAPASSO", "SAMPRA"];
 
-  const filteredArticles =
-  activeCategory === 'All' ?
-  articles :
-  articles.filter((a) => a.category === activeCategory);
-  const cmoLinks = [
+const guides = [
   {
-    name: 'SAMRO',
-    url: 'https://www.samro.org.za',
-    desc: 'Performance Rights'
+    title: "Music publishing basics",
+    category: "Foundations",
+    readTime: "5 min",
+    excerpt: "Understand ownership, splits, and why administration matters before you release.",
+    icon: BookOpenIcon,
   },
   {
-    name: 'CAPASSO',
-    url: 'https://www.capasso.co.za',
-    desc: 'Mechanical Rights'
+    title: "Royalties explained simply",
+    category: "Royalties",
+    readTime: "6 min",
+    excerpt: "Learn the difference between performance, mechanical, and neighbouring rights.",
+    icon: FileTextIcon,
   },
   {
-    name: 'SAMPRA',
-    url: 'https://www.sampra.org.za',
-    desc: 'Neighbouring Rights'
+    title: "Registering your work correctly",
+    category: "Registration",
+    readTime: "4 min",
+    excerpt: "Keep your titles, writers, and identifiers clean so your payouts do not get stuck.",
+    icon: GlobeIcon,
   },
   {
-    name: 'RISA',
-    url: 'https://www.risa.org.za',
-    desc: 'Recording Industry SA'
+    title: "How split sheets protect collaborators",
+    category: "Contracts",
+    readTime: "3 min",
+    excerpt: "Document who wrote what and avoid disputes when the money arrives.",
+    icon: ShieldCheckIcon,
   },
   {
-    name: 'ISRC Search',
-    url: 'https://isrcsearch.ifpi.org',
-    desc: 'Global Database'
+    title: "Release checklist for independent artists",
+    category: "Workflow",
+    readTime: "7 min",
+    excerpt: "A simple process for planning, registering, and following up on each release.",
+    icon: SparklesIcon,
   },
   {
-    name: 'PRS',
-    url: 'https://www.prsformusic.com',
-    desc: 'International PRO'
-  }];
+    title: "Metadata that keeps catalogs clean",
+    category: "Distribution",
+    readTime: "4 min",
+    excerpt: "Why correct metadata helps DSPs, PROs, and your future self.",
+    icon: MicIcon,
+  },
+];
 
+const resources = [
+  { name: "SAMRO", desc: "Performance rights", url: "https://www.samro.org.za" },
+  { name: "CAPASSO", desc: "Mechanical rights", url: "https://www.capasso.co.za" },
+  { name: "SAMPRA", desc: "Neighbouring rights", url: "https://www.sampra.org.za" },
+  { name: "RISA", desc: "Recording industry SA", url: "https://www.risa.org.za" },
+];
+
+export function KnowledgeHub() {
   return (
-    <div className="min-h-screen bg-navy py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header & Search */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Knowledge Hub</h1>
-          <p className="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
-            Master the business of music. Learn how to protect your rights and
-            collect every cent you are owed.
-          </p>
+    <main className="min-h-screen bg-navy text-white">
+      <section className="relative overflow-hidden border-b border-navy-lighter/80">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gold/10 via-navy to-navy pointer-events-none" />
 
-          <div className="max-w-2xl mx-auto relative">
-            <input
-              type="text"
-              placeholder="Search for 'split sheets', 'SAMRO', 'royalties'..."
-              className="w-full bg-navy-light border border-navy-lighter rounded-full px-6 py-4 pl-14 text-white focus:outline-none focus:border-gold transition-colors text-lg shadow-lg" />
-            
-            <SearchIcon className="absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 w-6 h-6" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <div className="max-w-4xl">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-navy-light border border-gold/20 text-gold text-sm font-medium mb-6">
+              <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
+              Phusha App · Music industry knowledge hub
+            </div>
+
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight mb-5">
+              Learn the music business.
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-gold to-yellow-100">
+                Protect your rights.
+              </span>
+            </h1>
+
+            <p className="text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed mb-8">
+              A clean, focused hub for artists, producers, and songwriters to understand royalties,
+              publishing, registrations, and the paperwork that keeps your music income moving.
+            </p>
+
+            <div className="max-w-2xl relative mb-8">
+              <input
+                type="text"
+                placeholder="Search topics like royalties, SAMRO, split sheets..."
+                className="w-full bg-navy-light border border-navy-lighter rounded-2xl px-5 py-4 pl-14 text-white placeholder:text-gray-500 focus:outline-none focus:border-gold/70 transition-colors"
+              />
+              <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5" />
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              {topics.map((topic) => (
+                <span
+                  key={topic}
+                  className="px-4 py-2 rounded-full bg-navy-light border border-navy-lighter text-sm text-gray-300"
+                >
+                  {topic}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
+      </section>
 
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Main Content: Articles */}
           <div className="lg:col-span-3">
-            {/* Category Tabs */}
-            <div className="flex space-x-2 overflow-x-auto pb-4 mb-6 scrollbar-hide">
-              {categories.map((cat) =>
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${activeCategory === cat ? 'bg-gold text-navy' : 'bg-navy-light text-gray-400 hover:text-white border border-navy-lighter'}`}>
-                
-                  {cat}
-                </button>
-              )}
-            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {guides.map((guide, i) => {
+                const Icon = guide.icon;
+                return (
+                  <motion.article
+                    key={guide.title}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.05 }}
+                    className="bg-navy-light border border-navy-lighter hover:border-gold/40 rounded-2xl p-6 transition-all group"
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-navy border border-gold/20 text-gold">
+                        {guide.category}
+                      </span>
+                      <span className="text-xs text-gray-500">{guide.readTime}</span>
+                    </div>
 
-            {/* Articles Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {filteredArticles.map((article, i) =>
-              <motion.div
-                key={i}
-                initial={{
-                  opacity: 0,
-                  y: 20
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0
-                }}
-                transition={{
-                  delay: i * 0.05
-                }}
-                className="bg-navy-light border border-navy-lighter hover:border-gold/50 rounded-2xl p-6 transition-all group cursor-pointer">
-                
-                  <div className="flex justify-between items-start mb-4">
-                    <span className="px-3 py-1 bg-navy text-gold text-xs font-bold rounded-full border border-gold/20">
-                      {article.category}
-                    </span>
-                    <span className="flex items-center text-xs text-gray-500 font-medium">
-                      <ClockIcon className="w-3 h-3 mr-1" /> {article.readTime}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 group-hover:text-gold transition-colors">
-                    {article.title}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                    {article.excerpt}
-                  </p>
-                  <div className="flex items-center text-gold text-sm font-medium">
-                    Read Article <BookOpenIcon className="w-4 h-4 ml-2" />
-                  </div>
-                </motion.div>
-              )}
+                    <div className="w-11 h-11 rounded-xl bg-navy flex items-center justify-center mb-4 group-hover:bg-gold/10 transition-colors">
+                      <Icon className="w-5 h-5 text-gold" />
+                    </div>
+
+                    <h2 className="text-xl font-bold mb-3 group-hover:text-gold transition-colors">
+                      {guide.title}
+                    </h2>
+                    <p className="text-gray-400 leading-relaxed text-sm md:text-base">{guide.excerpt}</p>
+                  </motion.article>
+                );
+              })}
             </div>
           </div>
 
-          {/* Sidebar: CMO Quick Links */}
-          <div className="lg:col-span-1">
-            <div className="bg-navy-light border border-navy-lighter rounded-2xl p-6 sticky top-28">
-              <h3 className="font-syne font-bold text-xl mb-6">
-                Official CMO Links
-              </h3>
-              <div className="space-y-4">
-                {cmoLinks.map((link, i) =>
-                <a
-                  key={i}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block group">
-                  
-                    <div className="flex justify-between items-center p-3 bg-navy border border-navy-lighter rounded-xl group-hover:border-gold/50 transition-colors">
+          <aside className="lg:col-span-1">
+            <div className="bg-navy-light border border-navy-lighter rounded-2xl p-6 sticky top-24">
+              <h2 className="text-lg font-bold mb-4">Official resources</h2>
+              <div className="space-y-3">
+                {resources.map((resource) => (
+                  <a
+                    key={resource.name}
+                    href={resource.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block rounded-xl border border-navy-lighter bg-navy p-4 hover:border-gold/40 transition-colors group"
+                  >
+                    <div className="flex items-center justify-between gap-4">
                       <div>
-                        <div className="font-bold text-white group-hover:text-gold transition-colors">
-                          {link.name}
+                        <div className="font-semibold group-hover:text-gold transition-colors">
+                          {resource.name}
                         </div>
-                        <div className="text-xs text-gray-500">{link.desc}</div>
+                        <div className="text-sm text-gray-500">{resource.desc}</div>
                       </div>
-                      <ExternalLinkIcon className="w-4 h-4 text-gray-600 group-hover:text-gold transition-colors" />
+                      <ExternalLinkIcon className="w-4 h-4 text-gray-500 group-hover:text-gold transition-colors shrink-0" />
                     </div>
                   </a>
-                )}
+                ))}
               </div>
 
-              <div className="mt-8 p-4 bg-gold/10 border border-gold/20 rounded-xl">
-                <h4 className="text-gold font-bold mb-2 text-sm">Need Help?</h4>
-                <p className="text-xs text-gray-400 mb-3">
-                  Not sure which form you need to fill out?
+              <div className="mt-6 rounded-2xl border border-gold/20 bg-gold/10 p-4">
+                <div className="text-gold font-semibold mb-2">Phusha App focus</div>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  This deployment is now a single-purpose knowledge hub instead of a mixed music-rights dashboard.
                 </p>
-                <button
-                  onClick={() => setPage('song-form')}
-                  className="w-full py-2 bg-gold hover:bg-gold-hover text-navy text-sm font-bold rounded-lg transition-colors">
-                  
-                  Use Form Generator
-                </button>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
-      </div>
-    </div>);
-
+      </section>
+    </main>
+  );
 }
